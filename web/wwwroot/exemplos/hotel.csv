@@ -1,0 +1,17 @@
+﻿Quarto;Tipo do quarto;Hóspede;CPF;Check-in;Check-out;Valor da diária
+101;Casal;João Silva;529.982.247-25;10/07/2026;13/07/2026;150,00
+101;Casal;Maria Oliveira;111.444.777-35;12/07/2026;15/07/2026;150,00
+102;Solteiro;Rafael Lima;;10/07/2026;11/07/2026;110,00
+102;Solteiro;Paula Mendes;;11/07/2026;14/07/2026;110,00
+103;Família;Tiago Rocha;;17/07/2026;15/07/2026;240,00
+103;Família;Lívia Castro;;18/07/2026;25/07/2026;240,00
+104;Casal;Diego Nunes;;20/07/26;22/07/2026;150,00
+101;Casal;Helena Dias;;24/07/2026;27/07/2026;1500,00
+105;Suíte;Otávio Reis;;25/07/2026;28/07/2026;320,00
+102;Solteio;Marcos Teles;;01/08/2026;05/08/2026;110,00
+103;Família;Sofia Prado;;03/08/2026;08/08/2026;240,00
+104;Casal;Renato Luz;;07/08/2026;09/08/2026;150,00
+105;Suíte;Clara Matos;123.456.789-00;14/08/2026;16/08/2026;320,00
+105;Suíte;Igor Farias;;15/08/2026;18/08/2026;320,00
+101;Casal;Bruno Costa;;21/08/2026;23/08/2026;150,00
+104;Casal;Ana Souza;;04/09/2026;07/09/2026;150,00

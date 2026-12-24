@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="web/Confere.Web.csproj" />
+  <Project Path="testes/Confere.Testes.csproj" />
+</Solution>

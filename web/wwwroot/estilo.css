@@ -1,0 +1,148 @@
+/* As cores são as da caneta de quatro cores, e cada uma só faz uma coisa:
+   vermelho marca erro, o marca-texto marca dúvida, verde é corrigido, azul é onde se clica. */
+@font-face { font-family: Barlow; font-weight: 400; src: url(fontes/barlow-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 500; src: url(fontes/barlow-500.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 600; src: url(fontes/barlow-600.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; src: url(fontes/barlow-semi-condensed-600.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; src: url(fontes/barlow-semi-condensed-700.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --preta: #16223a;
+  --apagada: #52607a;
+  --azul: #1c46b8;
+  --vermelha: #c8102e;
+  --verde: #0b7a43;
+  --marca-texto: #fff06a;
+  --papel: #ffffff;
+  --mesa: #dfe7f0;
+  --pauta: #c9d5e3;
+  --estreita: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--mesa); color: var(--preta); font: 400 1rem/1.5 Barlow, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3 { font-family: var(--estreita); font-weight: 700; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.1rem); letter-spacing: -0.015em; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+button, input { font: inherit; color: inherit; }
+button, .botao, .filtro { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.so-leitor, #arquivo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* O atalho só aparece para quem chega nele pelo teclado. */
+.pular { position: absolute; z-index: 5; padding: .6rem 1rem; background: var(--papel); color: var(--azul); font-weight: 600; }
+.pular:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+h1:focus, h2:focus { outline: none; }
+
+.botao { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border: 2px solid var(--azul); border-radius: 6px; background: var(--azul); color: #fff; font-weight: 600; text-align: center; }
+.botao:hover { background: #14358f; border-color: #14358f; }
+.botao.claro { background: var(--papel); color: var(--azul); }
+.botao.claro:hover { background: #e8eefc; }
+.acoes-topo:has(:focus-visible) .botao { outline: 3px solid var(--azul); outline-offset: 2px; }
+.simples { min-height: 44px; padding: 0 .5rem; border: 0; background: none; color: var(--azul); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.simples:hover { text-decoration-thickness: 2px; }
+
+.topo { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding: .75rem clamp(1rem, 3vw, 2.5rem); background: var(--papel); border-bottom: 1px solid var(--pauta); }
+.marca { display: flex; align-items: center; gap: .55rem; font: 700 1.6rem/1 var(--estreita); }
+.modelos { display: flex; flex: 1; gap: .25rem; overflow-x: auto; }
+.modelos button { min-height: 44px; padding: 0 .8rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--apagada); font-weight: 500; white-space: nowrap; }
+.modelos button:hover { color: var(--preta); }
+.modelos button[aria-pressed=true] { border-color: var(--azul); color: var(--preta); font-weight: 600; }
+.modelos button:focus-visible { outline-offset: -3px; }
+
+main { padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) 3rem; }
+.placar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.25rem; }
+.placar p { margin-top: .4rem; color: var(--apagada); }
+.acoes { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.tudo-certo h1 { color: var(--verde); }
+.aviso { margin-bottom: 1.25rem; padding: .8rem 1rem; border-left: 5px solid var(--vermelha); background: var(--papel); font-weight: 500; }
+
+/* A folha */
+.mesa { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1.25rem; align-items: start; }
+.folha { background: var(--papel); border: 1px solid var(--pauta); }
+.rolagem { max-height: min(74vh, 46rem); overflow: auto; }
+.rolagem:focus-visible { outline-offset: -3px; }
+table { border-collapse: separate; border-spacing: 0; min-width: 100%; font-size: .95rem; }
+th, td { height: 40px; padding: 0; border-right: 1px solid var(--pauta); border-bottom: 1px solid var(--pauta); background: var(--papel); }
+thead th { position: sticky; top: 0; z-index: 2; min-width: calc(var(--letras, 4) * .56rem + 1rem); background: #eef3f9; }
+thead input { font-weight: 600; }
+.numero { position: sticky; left: 0; z-index: 1; min-width: 3rem; padding: 0 .5rem; background: #eef3f9; color: var(--apagada); font-weight: 500; text-align: right; }
+thead .numero { z-index: 3; }
+.com-erro .numero { color: var(--vermelha); font-weight: 600; }
+table input { display: block; width: 100%; height: 39px; padding: 0 .6rem; border: 0; background: none; }
+table input:focus { outline: 3px solid var(--azul); outline-offset: -3px; background: var(--papel); }
+.a-direita input { text-align: right; }
+.desconhecida input { color: var(--apagada); }
+/* O círculo de caneta passa um pouco da célula, como na prova corrigida. */
+td.erro { position: relative; }
+td.erro::after { content: ""; position: absolute; inset: 1px -3px; background: url(circulo.svg) center / 100% 100% no-repeat; pointer-events: none; }
+td.erro input { color: var(--vermelha); font-weight: 600; }
+td.duvida input { background: linear-gradient(transparent 18%, var(--marca-texto) 18% 84%, transparent 84%); }
+td.corrigida input { color: var(--verde); font-weight: 600; }
+.pe-da-folha { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; min-height: 48px; padding: 0 .9rem; color: var(--apagada); }
+.filtro { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--preta); }
+.filtro input { width: 1.15rem; height: 1.15rem; accent-color: var(--azul); }
+
+/* A margem com as correções */
+.margem { display: flex; flex-direction: column; max-height: calc(min(74vh, 46rem) + 50px); }
+.margem h2 { margin-bottom: .6rem; }
+.notas { overflow: auto; padding: 0 .25rem .25rem 0; }
+.nota { padding: .7rem 0 .55rem .8rem; border-left: 4px solid var(--pauta); border-bottom: 1px solid #c3cfde; }
+.nota.erro { border-left-color: var(--vermelha); }
+.nota.duvida { border-left-color: #d9b800; }
+.nota.certa { border-left-color: var(--verde); font-weight: 600; }
+.nota .onde { display: block; min-height: 28px; padding: 0; border: 0; background: none; font-weight: 600; text-align: left; }
+button.onde:hover { color: var(--azul); text-decoration: underline; }
+.consertos { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4rem; }
+.consertos .simples:first-child { margin-left: -.5rem; }
+.conserto { min-height: 36px; margin: .35rem 0; padding: .2rem .7rem; border: 1px solid var(--azul); border-radius: 5px; background: var(--papel); color: var(--azul); font-weight: 600; text-align: left; }
+.conserto:hover { background: var(--azul); color: #fff; }
+
+/* O relatório */
+.relatorio { margin-top: 2.5rem; padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--papel); border: 1px solid var(--pauta); }
+.titulo-do-relatorio { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; }
+.relatorio p { color: var(--apagada); }
+.relatorio h2 { font-size: 1.8rem; }
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem 2rem; margin: 1.5rem 0 2rem; }
+.numeros dt { color: var(--apagada); }
+.numeros dd { font: 600 1.7rem/1.2 var(--estreita); }
+.graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2rem 2.5rem; }
+.graficos h3 { margin-bottom: .8rem; }
+.barra { background: var(--preta); }
+/* As linhas usam as colunas da lista (subgrid). Se cada uma tivesse as suas, um valor mais largo encolheria a barra dela. */
+.barras { display: grid; grid-template-columns: 7.5rem 1fr auto; column-gap: .6rem; }
+.barras li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 32px; }
+.barras .nome { overflow-wrap: anywhere; line-height: 1.2; }
+.barras .barra { width: calc(var(--parte) * 100%); min-width: 2px; height: 14px; }
+.barras .valor { font-weight: 600; text-align: right; }
+.colunas { display: flex; gap: .5rem; height: 13rem; }
+.colunas li { display: grid; flex: 1; grid-template-rows: 1fr auto auto; justify-items: center; min-width: 0; text-align: center; font-size: .9rem; line-height: 1.25; }
+.colunas .barra { grid-row: 1; align-self: end; width: min(100%, 3.2rem); height: calc(var(--parte) * 100%); min-height: 2px; }
+.colunas .valor { grid-row: 2; padding-top: .35rem; font-weight: 600; }
+.colunas .nome { grid-row: 3; min-height: 2.5em; color: var(--apagada); }
+.por-mes:has(li:nth-child(6)) { grid-column: 1 / -1; }
+
+footer { display: flex; flex-wrap: wrap; gap: .25rem 2rem; padding: 0 clamp(1rem, 3vw, 2.5rem) 2rem; color: var(--apagada); }
+.solte { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgb(28 70 184 / .92); color: #fff; pointer-events: none; }
+.solte p { padding: 2rem 3rem; border: 3px dashed #fff; border-radius: 10px; font: 700 2rem/1.1 var(--estreita); }
+
+@media (max-width: 60rem) {
+  .mesa { grid-template-columns: minmax(0, 1fr); }
+  .rolagem { max-height: 60vh; }
+  .margem { max-height: none; }
+  .notas { overflow: visible; }
+  .modelos { order: 3; flex-basis: 100%; }
+  .acoes-topo { margin-left: auto; }
+}
+@media (max-width: 40rem) {
+  /* No celular as colunas dos meses deitam: seis valores lado a lado não cabem. */
+  .barras, .colunas { display: grid; grid-template-columns: 6.5rem 1fr auto; gap: 0 .6rem; height: auto; }
+  .colunas li { grid-column: 1 / -1; grid-template: auto / subgrid; align-items: center; justify-items: start; min-height: 32px; font-size: 1rem; text-align: left; }
+  .colunas .nome { grid-area: 1 / 1; min-height: 0; }
+  .colunas .barra { grid-area: 1 / 2; align-self: center; width: calc(var(--parte) * 100%); min-width: 2px; height: 14px; min-height: 0; }
+  .colunas .valor { grid-area: 1 / 3; justify-self: end; padding: 0; }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Confere: ache os erros da sua planilha</title>
+    <meta name="description" content="Solte uma planilha CSV e veja os erros linha por linha, com sugestão de conserto e relatório.">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="icone.svg" type="image/svg+xml">
+    <link rel="preload" href="fontes/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="estilo.css">
+    <script type="module" src="js/inicio.js"></script>
+</head>
+<body>
+    <header class="topo">
+        <p class="marca"><img src="icone.svg" alt="" width="34" height="34">Confere</p>
+        <nav id="modelos" class="modelos" aria-label="Modelo da planilha"></nav>
+        <div class="acoes-topo">
+            <label class="botao" for="arquivo">Abrir minha planilha</label>
+            <input id="arquivo" type="file" accept=".csv,.txt,text/csv,text/plain">
+        </div>
+    </header>
+
+    <main>
+        <section class="placar" aria-labelledby="titulo">
+            <div>
+                <h1 id="titulo" tabindex="-1">Abrindo a planilha</h1>
+                <p id="explicacao"></p>
+            </div>
+            <div class="acoes" id="acoes"></div>
+        </section>
+        <p id="aviso" class="aviso" role="alert" hidden></p>
+        <p id="fala" class="so-leitor" role="status"></p>
+
+        <a class="pular" href="#titulo-notas">Pular a planilha e ir para as correções</a>
+        <div class="mesa">
+            <section class="folha" aria-label="Planilha">
+                <div class="rolagem" id="rolagem" tabindex="0" role="region" aria-label="Linhas da planilha, role para os lados"></div>
+                <div class="pe-da-folha" id="pe"></div>
+            </section>
+            <aside class="margem" aria-labelledby="titulo-notas">
+                <h2 id="titulo-notas" tabindex="-1">Correções</h2>
+                <ol id="notas" class="notas"></ol>
+            </aside>
+        </div>
+
+        <section id="relatorio" class="relatorio" aria-labelledby="titulo-relatorio"></section>
+    </main>
+
+    <footer>
+        <p>Sua planilha não fica guardada: o servidor confere e esquece.</p>
+        <p>As planilhas de exemplo são inventadas.</p>
+    </footer>
+
+    <datalist id="colunas-faltando"></datalist>
+    <div id="solte" class="solte" hidden><p>Solte a planilha aqui</p></div>
+    <noscript><p class="aviso">O Confere precisa do JavaScript ligado no navegador.</p></noscript>
+</body>
+</html>

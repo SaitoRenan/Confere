@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "Confere": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5085",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    }
+  }
+}

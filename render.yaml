@@ -1,0 +1,7 @@
+# Receita para o Render: ele lê este arquivo e cria o site. Não precisa de banco nem de senha.
+services:
+  - type: web
+    name: confere
+    runtime: docker
+    plan: free
+    healthCheckPath: /saude

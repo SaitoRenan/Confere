@@ -1,0 +1,17 @@
+Pedido,Data do pedido,Nome,Celular,Sabor,Tamanho,Qtd,Preço da pizza
+1,03/08/2026,Rafael Lima,69 99999-0101,Calabresa,G,1,"54,90"
+2,03/08/2026,Paula Mendes,69 99999-0102,Quatro queijos,M,2,"49,90"
+3,04/08/2026,Tiago Rocha,69 99999-0103,Calabresa,Gde,1,"54,90"
+4,07/08/2026,Lívia Castro,9999,Portuguesa,Grande,1,"57,90"
+5,07/08/2026,Diego Nunes,69 99999-0105,Calabreza,M,1,"44,90"
+6,31/08/2026,Helena Dias,69 99999-0106,Frango com catupiry,Grandde,1,"58,90"
+7,05/09/2026,Otávio Reis,69 99999-0107,Quatro queijos,F,1,"72,90"
+8,12/09/2026,Marcos Teles,69 99999-0108,Portuguesa,G,0,"57,90"
+9,12/09/2026,Sofia Prado,69 99999-0109,Calabresa,P,3,"32,90"
+10,31/09/2026,Renato Luz,69 99999-0110,Frango com catupiry,M,1,"48,90"
+11,03/10/2026,Clara Matos,69 99999-0111,Calabresa,G,2,"5490"
+12,10/10/2026,Igor Farias,69 99999-0112,Quatro Queijos,G,1,"59,90"
+12,17/10/2026,João Silva,69 99999-0113,Portuguesa,M,1,"47,90"
+14,24/10/2026,Maria Oliveira,69 99999-0114,Calabresa,Família,1,"69,90"
+15,24/10/2026,Bruno Costa,69 99999-0115,Frango com catupiry,G,1,sob consulta
+16,07/11/2026,Ana Souza,69 99999-0116,Portuguesa,G,2,"57,90"

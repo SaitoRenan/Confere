@@ -1,0 +1,19 @@
+Nº;Data da venda;Marca;Modelo;Ano;Preço;Vendedor;Cliente;CPF do cliente
+101;05/01/2026;Chevrolet;Onix;2022;R$ 75.000,00;Carlos Pereira;João Silva;529.982.247-25
+102;12/01/2026;Fiat;Mobi;2023;68000;Ana Souza;Maria Oliveira;111.444.777-35
+103;30/02/2026;Toyota;Corolla;2024;150.000,00;Carlos Pereira;Rafael Lima;
+104;03/02/2026;Renault;Kwid;2022;65.000,00;Bruna Alves;Paula Mendes;
+105;02/25/2026;Fiat;Argo;2023;R$ 82.500,00;Ana Souza;Tiago Rocha;123.456.789-09
+106;27/02/2026;Chevrolet;Tracker;2023;139.900,00;Carlos Perera;Lívia Castro;
+107;06/03/2026;Volkswagen;Polo;2022;850.000,00;Bruna Alves;Diego Nunes;
+108;11/03/2026;Toyota;Yaris;2021;89.000,00;Ana Souza;"Silva; Filhos Transportes";
+109;19/03/2026;Fiat;Toro;2022;R$ 128.OOO,00;Carlos Pereira;Helena Dias;
+110;02/04/2026;Hyundai;HB20;2023;79.990,00;Bruna Alves;Otávio Reis;1234567890
+110;08/04/2026;Chevrolet;Onix;2021;66.900,00;Ana Souza;Marcos Teles;
+112;15/04/2062;Renault;Duster;2022;98.500,00;Carlos Pereira;Sofia Prado;
+113;23/04/2026;Volkswagem;Nivus;2023;118.000,00;Ana Souza;João Silva;529.982.247-25
+114;04/05/2026;Toyota;Hilux;2020;189.000,00;Carlos Pereira;Fazenda Boa Vista;
+115;13/05/2026;Fiat;Strada;2023;99.900,00;;Renato Luz;
+116;21/05/2026;Hyundai;Creta;2022;112.000,00;Ana Souza;Clara Matos;111.444.777-53
+117;03/06/2026;Chevrolet;S10;2021;164.500,00;Carlos Pereira;Igor Farias;
+118;16/06/2026;Volkswagen;Gol;2020;47.900,00;Bruna Alves;Maria Oliveira;111.444.777-35

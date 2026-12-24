@@ -1,0 +1,29 @@
+# A cada push, o GitHub compila tudo, roda os testes e confere se a imagem do Docker abre.
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: dotnet test testes --logger "console;verbosity=normal"
+      - run: node --test testes/estado.test.mjs
+      - name: Monta a imagem e vê se o site confere uma planilha
+        run: |
+          docker build -t confere .
+          docker run -d --name site -p 9000:9000 -e PORT=9000 confere
+          for i in $(seq 30); do curl -sf localhost:9000/saude && break; sleep 2; done
+          curl -sf -F "arquivo=@web/wwwroot/exemplos/pizzaria.csv" localhost:9000/api/ler | grep -q '"modelo":"pizzaria"' || { docker logs site; exit 1; }

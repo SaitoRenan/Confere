@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# As planilhas de exemplo ficam como o Excel grava: fim de linha do Windows e, em uma delas, o acento antigo.
+*.csv -text
+*.woff2 binary
+*.png binary
